@@ -1,0 +1,888 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WhatsApp AI Assistant – Complete Setup Guide</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --wa:#25D366;--wa-dark:#128C7E;--wa-light:#DCF8C6;
+  --bg:#0a0a0a;--surface:#141414;--surface2:#1e1e1e;--surface3:#282828;
+  --border:#2a2a2a;--text:#f0f0f0;--muted:#888;--accent:#25D366;
+  --blue:#4A9EFF;--orange:#FF8C42;--purple:#A78BFA;--red:#FF6B6B;
+  --radius:12px;--radius-lg:20px;
+}
+body{background:var(--bg);color:var(--text);font-family:'Space Grotesk',sans-serif;font-size:16px;line-height:1.6;min-height:100vh}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+
+.hero{
+  background:linear-gradient(135deg,#0a1a0f 0%,#051510 40%,#0a0a0a 100%);
+  border-bottom:1px solid var(--border);
+  padding:60px 40px 50px;
+  text-align:center;
+  position:relative;
+  overflow:hidden;
+}
+.hero::before{
+  content:'';position:absolute;top:-50%;left:-50%;width:200%;height:200%;
+  background:radial-gradient(circle at 50% 50%, rgba(37,211,102,0.06) 0%, transparent 60%);
+  pointer-events:none;
+}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:8px;
+  background:rgba(37,211,102,0.1);border:1px solid rgba(37,211,102,0.3);
+  color:var(--wa);border-radius:100px;padding:6px 16px;
+  font-size:13px;font-weight:600;letter-spacing:0.05em;text-transform:uppercase;
+  margin-bottom:24px;
+}
+.hero-badge .dot{width:8px;height:8px;background:var(--wa);border-radius:50%;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:0.4}}
+.hero h1{font-size:clamp(32px,5vw,58px);font-weight:700;line-height:1.15;margin-bottom:16px;letter-spacing:-0.02em}
+.hero h1 span{color:var(--wa)}
+.hero p{font-size:18px;color:var(--muted);max-width:600px;margin:0 auto 32px}
+.hero-stats{display:flex;justify-content:center;gap:40px;flex-wrap:wrap}
+.stat{text-align:center}
+.stat-num{font-size:28px;font-weight:700;color:var(--wa)}
+.stat-label{font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:0.05em}
+
+.overview-bar{
+  background:var(--surface);border-bottom:1px solid var(--border);
+  padding:20px 40px;
+  display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:center;
+}
+.step-pill{
+  display:flex;align-items:center;gap:6px;
+  background:var(--surface2);border:1px solid var(--border);
+  border-radius:100px;padding:6px 14px;font-size:13px;color:var(--muted);
+  cursor:pointer;transition:all 0.2s;text-decoration:none;
+}
+.step-pill:hover{background:rgba(37,211,102,0.1);border-color:rgba(37,211,102,0.4);color:var(--wa)}
+
+.main{padding:48px 40px;max-width:900px;margin:0 auto}
+
+.section{margin-bottom:64px;scroll-margin-top:80px}
+.section-header{display:flex;align-items:flex-start;gap:20px;margin-bottom:32px}
+.step-badge{
+  min-width:52px;height:52px;
+  background:rgba(37,211,102,0.1);border:2px solid rgba(37,211,102,0.3);
+  border-radius:14px;display:flex;align-items:center;justify-content:center;
+  font-size:22px;font-weight:800;color:var(--wa);flex-shrink:0;
+}
+.section-title{font-size:26px;font-weight:700;margin-bottom:6px;letter-spacing:-0.01em}
+.section-sub{font-size:15px;color:var(--muted)}
+.time-badge{
+  display:inline-flex;align-items:center;gap:5px;
+  background:rgba(255,140,66,0.1);border:1px solid rgba(255,140,66,0.3);
+  color:var(--orange);border-radius:100px;padding:3px 10px;font-size:12px;font-weight:600;
+  margin-top:8px;
+}
+
+.card{
+  background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);
+  overflow:hidden;margin-bottom:20px;
+}
+.card-header{
+  padding:16px 20px;border-bottom:1px solid var(--border);
+  display:flex;align-items:center;gap:10px;
+  background:var(--surface2);
+}
+.card-header-icon{font-size:20px}
+.card-header-title{font-size:15px;font-weight:600}
+.card-header-badge{
+  margin-left:auto;font-size:12px;font-weight:600;
+  background:rgba(37,211,102,0.1);color:var(--wa);
+  padding:2px 10px;border-radius:100px;border:1px solid rgba(37,211,102,0.2);
+}
+.card-body{padding:20px}
+
+.terminal{
+  background:#0d1117;border:1px solid #30363d;border-radius:10px;
+  overflow:hidden;margin:12px 0;
+}
+.terminal-bar{
+  background:#161b22;padding:10px 16px;border-bottom:1px solid #30363d;
+  display:flex;align-items:center;gap:8px;
+}
+.terminal-title{font-size:12px;color:#8b949e;font-family:'JetBrains Mono',monospace}
+.terminal-body{padding:16px;font-family:'JetBrains Mono',monospace;font-size:13px;line-height:1.8}
+.t-prompt{color:#57ab5a}
+.t-cmd{color:#e3b341}
+.t-out{color:#8b949e}
+.t-success{color:#57ab5a}
+
+.steps-list{list-style:none;display:flex;flex-direction:column;gap:12px}
+.step-item{
+  display:flex;align-items:flex-start;gap:14px;
+  background:var(--surface2);border:1px solid var(--border);
+  border-radius:12px;padding:14px 16px;
+}
+.step-num{
+  min-width:28px;height:28px;background:var(--wa);color:#000;
+  border-radius:8px;display:flex;align-items:center;justify-content:center;
+  font-size:13px;font-weight:800;flex-shrink:0;
+}
+.step-text{font-size:14px;line-height:1.5}
+.step-text strong{color:var(--text);font-weight:600}
+.step-text .note{color:var(--muted);font-size:13px;display:block;margin-top:3px}
+
+.alert{
+  border-radius:12px;padding:14px 18px;margin:16px 0;
+  display:flex;align-items:flex-start;gap:12px;font-size:14px;
+}
+.alert-info{background:rgba(74,158,255,0.08);border:1px solid rgba(74,158,255,0.25);color:#4A9EFF}
+.alert-warn{background:rgba(255,140,66,0.08);border:1px solid rgba(255,140,66,0.25);color:var(--orange)}
+.alert-success{background:rgba(37,211,102,0.08);border:1px solid rgba(37,211,102,0.25);color:var(--wa)}
+.alert-icon{font-size:18px;flex-shrink:0;margin-top:1px}
+.alert-text{color:var(--text)}
+.alert-text strong{font-weight:600}
+
+.phone-mock{
+  width:240px;flex-shrink:0;
+  background:#1a1a1a;border:3px solid #333;border-radius:30px;
+  overflow:hidden;
+}
+.phone-notch{height:28px;background:#0a0a0a;display:flex;align-items:center;justify-content:center}
+.phone-notch-bar{width:60px;height:4px;background:#333;border-radius:4px}
+.phone-screen{background:#E5DDD5}
+.wa-header{background:#128C7E;padding:10px 14px;display:flex;align-items:center;gap:10px}
+.wa-avatar{width:36px;height:36px;background:#25D366;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;color:#000;font-size:14px}
+.wa-name{font-size:13px;font-weight:600;color:#fff}
+.wa-status{font-size:11px;color:rgba(255,255,255,0.7)}
+.wa-msgs{padding:12px 10px;display:flex;flex-direction:column;gap:8px}
+.wa-msg{border-radius:10px;padding:7px 10px;font-size:12px;line-height:1.4;max-width:85%;position:relative}
+.wa-msg.recv{background:#fff;border-radius:0 10px 10px 10px;align-self:flex-start}
+.wa-msg.sent{background:#DCF8C6;border-radius:10px 0 10px 10px;align-self:flex-end}
+.wa-msg .wa-time{font-size:10px;color:#999;text-align:right;margin-top:3px}
+.wa-msg .wa-tick{color:#4FC3F7}
+
+.code-block{
+  background:#0d1117;border:1px solid #30363d;border-radius:10px;
+  padding:16px;font-family:'JetBrains Mono',monospace;font-size:13px;
+  line-height:1.7;overflow-x:auto;margin:12px 0;
+  white-space:pre;
+}
+.c-green{color:#57ab5a}
+.c-blue2{color:#4A9EFF}
+.c-orange2{color:#e3b341}
+.c-purple2{color:#bc8cff}
+.c-gray2{color:#8b949e}
+
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
+.three-col{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media(max-width:700px){.two-col,.three-col{grid-template-columns:1fr}.phone-mock{display:none}}
+
+.mini-card{background:var(--surface2);border:1px solid var(--border);border-radius:12px;padding:16px}
+.mini-card-icon{font-size:28px;margin-bottom:10px}
+.mini-card-title{font-size:15px;font-weight:600;margin-bottom:4px}
+.mini-card-desc{font-size:13px;color:var(--muted);line-height:1.5}
+
+.arch-diagram{background:var(--surface2);border:1px solid var(--border);border-radius:16px;padding:24px;text-align:center;margin:20px 0}
+.arch-row{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;margin:8px 0}
+.arch-box{background:var(--surface3);border:1px solid var(--border);border-radius:10px;padding:10px 16px;font-size:13px;font-weight:600;display:flex;align-items:center;gap:8px}
+.arch-box.wa{background:rgba(37,211,102,0.1);border-color:rgba(37,211,102,0.3);color:var(--wa)}
+.arch-box.server{background:rgba(74,158,255,0.1);border-color:rgba(74,158,255,0.3);color:var(--blue)}
+.arch-box.ai{background:rgba(167,139,250,0.1);border-color:rgba(167,139,250,0.3);color:var(--purple)}
+.arch-box.vps{background:rgba(255,140,66,0.1);border-color:rgba(255,140,66,0.3);color:var(--orange)}
+.arch-arrow{color:var(--muted);font-size:18px;font-weight:700}
+
+.summary-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
+.summary-item{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:8px}
+.summary-step{font-size:12px;color:var(--wa);font-weight:700;text-transform:uppercase;letter-spacing:0.06em}
+.summary-name{font-size:16px;font-weight:600}
+.summary-desc{font-size:13px;color:var(--muted)}
+
+.footer{background:var(--surface);border-top:1px solid var(--border);padding:40px;text-align:center}
+.footer-note{font-size:14px;color:var(--muted);max-width:500px;margin:0 auto}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-badge"><span class="dot"></span>Complete Guide &middot; No Tech Experience Needed</div>
+  <h1>Your Personal<br><span>WhatsApp AI</span><br>Assistant</h1>
+  <p>A step-by-step guide to build an AI that answers your WhatsApp messages &mdash; in your voice &mdash; 24/7, without your computer.</p>
+  <div class="hero-stats">
+    <div class="stat"><div class="stat-num">8</div><div class="stat-label">Simple Steps</div></div>
+    <div class="stat"><div class="stat-num">~2h</div><div class="stat-label">Total Setup</div></div>
+    <div class="stat"><div class="stat-num">$0</div><div class="stat-label">Can Start Free</div></div>
+    <div class="stat"><div class="stat-num">24/7</div><div class="stat-label">Always Online</div></div>
+  </div>
+</div>
+
+<div class="overview-bar">
+  <a href="#sec-arch" class="step-pill">How It Works</a>
+  <a href="#sec-1" class="step-pill">1. Server</a>
+  <a href="#sec-2" class="step-pill">2. WhatsApp</a>
+  <a href="#sec-3" class="step-pill">3. AI Key</a>
+  <a href="#sec-4" class="step-pill">4. Personality</a>
+  <a href="#sec-5" class="step-pill">5. Code</a>
+  <a href="#sec-6" class="step-pill">6. Launch</a>
+  <a href="#sec-7" class="step-pill">7. Fine-Tune</a>
+  <a href="#sec-8" class="step-pill">8. Troubleshoot</a>
+</div>
+
+<div class="main">
+
+<!-- HOW IT WORKS -->
+<div class="section" id="sec-arch">
+  <div class="section-header">
+    <div class="step-badge">💡</div>
+    <div>
+      <div class="section-title">How the whole thing works</div>
+      <div class="section-sub">Understand the architecture in plain English before we start</div>
+    </div>
+  </div>
+
+  <div class="two-col" style="align-items:center;gap:32px">
+    <div>
+      <div class="arch-diagram">
+        <div style="font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:16px">System Architecture</div>
+        <div class="arch-row"><div class="arch-box wa">📱 Your WhatsApp</div></div>
+        <div class="arch-row"><div class="arch-arrow">↕</div></div>
+        <div class="arch-row"><div class="arch-box server">🔗 WhatsApp Bridge<br><span style="font-size:11px;font-weight:400">(Baileys library)</span></div></div>
+        <div class="arch-row"><div class="arch-arrow">↕</div></div>
+        <div class="arch-row"><div class="arch-box ai">🧠 Claude / GPT<br><span style="font-size:11px;font-weight:400">(AI API)</span></div></div>
+        <div class="arch-row"><div class="arch-arrow">↕</div></div>
+        <div class="arch-row"><div class="arch-box vps">☁️ VPS Server<br><span style="font-size:11px;font-weight:400">(Runs 24/7)</span></div></div>
+      </div>
+    </div>
+    <div>
+      <ul class="steps-list">
+        <li class="step-item"><div class="step-num">1</div><div class="step-text"><strong>Someone messages you on WhatsApp</strong><span class="note">Just like any normal message, from any personal or group chat</span></div></li>
+        <li class="step-item"><div class="step-num">2</div><div class="step-text"><strong>The message goes to your server</strong><span class="note">A small rented computer in the cloud, running 24/7 even when you sleep</span></div></li>
+        <li class="step-item"><div class="step-num">3</div><div class="step-text"><strong>The AI reads it and writes a reply</strong><span class="note">Claude or ChatGPT generates a reply based on your personality instructions</span></div></li>
+        <li class="step-item"><div class="step-num">4</div><div class="step-text"><strong>The reply is sent as you</strong><span class="note">Appears as a regular message from your number — no one knows it's AI</span></div></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="alert alert-warn">
+    <div class="alert-icon">⚠️</div>
+    <div class="alert-text"><strong>Personal WhatsApp disclaimer:</strong> This uses an unofficial WhatsApp API (WhatsApp Web automation). It works with a regular personal number — no business account needed. WhatsApp can theoretically ban accounts using unofficial APIs, but this is rare for personal, low-volume use. Use responsibly.</div>
+  </div>
+</div>
+
+<!-- STEP 1 -->
+<div class="section" id="sec-1">
+  <div class="section-header">
+    <div class="step-badge">01</div>
+    <div>
+      <div class="section-title">Get a Cloud Server (VPS)</div>
+      <div class="section-sub">This is the computer that runs your assistant 24/7 — not yours</div>
+      <div class="time-badge">⏱ ~20 minutes</div>
+    </div>
+  </div>
+
+  <div class="alert alert-info">
+    <div class="alert-icon">ℹ️</div>
+    <div class="alert-text"><strong>What is a VPS?</strong> A Virtual Private Server is like renting a small computer in a data center. It runs all the time, even when you close your laptop. We need this so the AI is always online to answer messages.</div>
+  </div>
+
+  <div class="three-col" style="margin-bottom:20px">
+    <div class="mini-card">
+      <div class="mini-card-icon">🟢</div>
+      <div class="mini-card-title">DigitalOcean</div>
+      <div class="mini-card-desc"><strong style="color:var(--wa)">Best for beginners.</strong> $6/month. Very clean interface. Free $200 credit with new account.</div>
+      <div style="margin-top:10px"><a href="https://digitalocean.com" target="_blank" style="font-size:13px">→ digitalocean.com</a></div>
+    </div>
+    <div class="mini-card">
+      <div class="mini-card-icon">🔵</div>
+      <div class="mini-card-title">Vultr</div>
+      <div class="mini-card-desc">$5/month. Also beginner-friendly. Good performance in EU/Israel region.</div>
+      <div style="margin-top:10px"><a href="https://vultr.com" target="_blank" style="font-size:13px">→ vultr.com</a></div>
+    </div>
+    <div class="mini-card">
+      <div class="mini-card-icon">🟠</div>
+      <div class="mini-card-title">Hetzner</div>
+      <div class="mini-card-desc">€4/month. Cheapest option. European data centers. Excellent value.</div>
+      <div style="margin-top:10px"><a href="https://hetzner.com" target="_blank" style="font-size:13px">→ hetzner.com</a></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div class="card-header-icon">🖥️</div>
+      <div class="card-header-title">Setting up DigitalOcean (recommended for beginners)</div>
+      <div class="card-header-badge">Step by step</div>
+    </div>
+    <div class="card-body">
+      <ul class="steps-list">
+        <li class="step-item"><div class="step-num">1</div><div class="step-text"><strong>Go to digitalocean.com and click "Sign Up"</strong><span class="note">Use your email or sign in with Google. You'll need a credit card but won't be charged during the free trial period.</span></div></li>
+        <li class="step-item"><div class="step-num">2</div><div class="step-text"><strong>Create a new Droplet</strong> (DigitalOcean's name for a server)<span class="note">Click the green "Create" button in the top right → Select "Droplets"</span></div></li>
+        <li class="step-item"><div class="step-num">3</div><div class="step-text"><strong>Choose these settings:</strong><span class="note">Region: Frankfurt or Amsterdam · Image: Ubuntu 22.04 · Plan: Basic $6/month (1GB RAM) · Authentication: Password (easier for beginners)</span></div></li>
+        <li class="step-item"><div class="step-num">4</div><div class="step-text"><strong>Click "Create Droplet" and wait ~1 minute</strong><span class="note">You'll get an IP address like 134.209.45.12 — save this! This is your server's address.</span></div></li>
+        <li class="step-item"><div class="step-num">5</div><div class="step-text"><strong>Connect to your server using a terminal</strong><span class="note">Windows: Download PuTTY from putty.org. Mac: Open Terminal app. Both: use the command below.</span></div></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div class="card-header-icon">💻</div>
+      <div class="card-header-title">Connecting to your server for the first time</div>
+    </div>
+    <div class="card-body">
+      <div class="terminal">
+        <div class="terminal-bar"><span class="terminal-title">Terminal / PuTTY</span></div>
+        <div class="terminal-body">
+          <div><span class="t-prompt">$</span> <span class="t-cmd">ssh root@YOUR_SERVER_IP</span></div>
+          <div style="color:#8b949e"># Replace with your actual IP, for example:</div>
+          <div><span class="t-prompt">$</span> <span class="t-cmd">ssh root@134.209.45.12</span></div>
+          <div style="margin-top:8px;color:#8b949e">Are you sure you want to continue? (yes/no)</div>
+          <div><span class="t-prompt">→</span> <span class="t-cmd">yes</span></div>
+          <div style="margin-top:8px"><span class="t-success">Welcome to Ubuntu 22.04!</span></div>
+          <div><span class="t-success">root@your-server:~# ← You're in!</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div class="card-header-icon">⚙️</div>
+      <div class="card-header-title">Install Node.js on your server</div>
+      <div class="card-header-badge">Copy &amp; paste</div>
+    </div>
+    <div class="card-body">
+      <div class="terminal">
+        <div class="terminal-bar"><span class="terminal-title">Server Terminal — copy each line and press Enter</span></div>
+        <div class="terminal-body">
+          <div><span class="t-prompt">#</span> <span style="color:#8b949e">Update the server first</span></div>
+          <div><span class="t-prompt">$</span> <span class="t-cmd">apt update && apt upgrade -y</span></div>
+          <div style="margin-top:8px"><span class="t-prompt">#</span> <span style="color:#8b949e">Install Node.js 20</span></div>
+          <div><span class="t-prompt">$</span> <span class="t-cmd">curl -fsSL https://deb.nodesource.com/setup_20.x | bash -</span></div>
+          <div><span class="t-prompt">$</span> <span class="t-cmd">apt install -y nodejs</span></div>
+          <div style="margin-top:8px"><span class="t-prompt">#</span> <span style="color:#8b949e">Verify installation</span></div>
+          <div><span class="t-prompt">$</span> <span class="t-cmd">node --version</span></div>
+          <div><span class="t-success">v20.11.0  ← You should see something like this</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- STEP 2 -->
+<div class="section" id="sec-2">
+  <div class="section-header">
+    <div class="step-badge">02</div>
+    <div>
+      <div class="section-title">Connect Your WhatsApp Number</div>
+      <div class="section-sub">Link your personal number to the server — no business account needed</div>
+      <div class="time-badge">⏱ ~15 minutes</div>
+    </div>
+  </div>
+
+  <div class="alert alert-success">
+    <div class="alert-icon">✅</div>
+    <div class="alert-text"><strong>We use Baileys</strong> — an open-source library that connects to WhatsApp the same way WhatsApp Web does. Your messages stay end-to-end encrypted. It uses a QR code to pair with your phone, just like WhatsApp Web does on a browser.</div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div class="card-header-icon">📦</div>
+      <div class="card-header-title">Install the WhatsApp library</div>
+    </div>
+    <div class="card-body">
+      <div class="terminal">
+        <div class="terminal-bar"><span class="terminal-title">Server Terminal</span></div>
+        <div class="terminal-body">
+          <div><span class="t-prompt">#</span> <span style="color:#8b949e">Create a folder for your project</span></div>
+          <div><span class="t-prompt">$</span> <span class="t-cmd">mkdir whatsapp-ai && cd whatsapp-ai</span></div>
+          <div style="margin-top:8px"><span class="t-prompt">#</span> <span style="color:#8b949e">Start a Node.js project</span></div>
+          <div><span class="t-prompt">$</span> <span class="t-cmd">npm init -y</span></div>
+          <div style="margin-top:8px"><span class="t-prompt">#</span> <span style="color:#8b949e">Install Baileys and all required tools</span></div>
+          <div><span class="t-prompt">$</span> <span class="t-cmd">npm install @whiskeysockets/baileys qrcode-terminal @anthropic-ai/sdk dotenv pino</span></div>
+          <div style="margin-top:8px"><span class="t-success">added 89 packages ← Success!</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div class="card-header-icon">📱</div>
+      <div class="card-header-title">How the QR code pairing works</div>
+    </div>
+    <div class="card-body">
+      <div class="two-col" style="gap:24px;align-items:flex-start">
+        <ul class="steps-list">
+          <li class="step-item"><div class="step-num">1</div><div class="step-text"><strong>Run the bot for the first time</strong><span class="note">A QR code will appear in your terminal window</span></div></li>
+          <li class="step-item"><div class="step-num">2</div><div class="step-text"><strong>Open WhatsApp on your phone</strong><span class="note">Go to Settings → Linked Devices → Link a Device</span></div></li>
+          <li class="step-item"><div class="step-num">3</div><div class="step-text"><strong>Scan the QR code</strong><span class="note">Point your phone camera at the QR code in your terminal</span></div></li>
+          <li class="step-item"><div class="step-num">4</div><div class="step-text"><strong>Done! The session is saved</strong><span class="note">No need to scan again — the server remembers the connection.</span></div></li>
+        </ul>
+        <div class="phone-mock">
+          <div class="phone-notch"><div class="phone-notch-bar"></div></div>
+          <div style="background:#111;padding:12px">
+            <div style="color:#fff;font-size:11px;text-align:center;margin-bottom:8px;opacity:0.7">WhatsApp → Linked Devices</div>
+            <div style="background:#1a1a1a;border-radius:8px;padding:10px;text-align:center">
+              <div style="font-size:10px;color:#888;margin-bottom:8px">Scan QR Code</div>
+              <div style="background:#fff;padding:6px;border-radius:4px;display:inline-block">
+                <svg width="70" height="70" viewBox="0 0 70 70">
+                  <rect width="70" height="70" fill="#fff"/>
+                  <rect x="5" y="5" width="25" height="25" fill="none" stroke="#000" stroke-width="3"/>
+                  <rect x="9" y="9" width="17" height="17" fill="#000"/>
+                  <rect x="40" y="5" width="25" height="25" fill="none" stroke="#000" stroke-width="3"/>
+                  <rect x="44" y="9" width="17" height="17" fill="#000"/>
+                  <rect x="5" y="40" width="25" height="25" fill="none" stroke="#000" stroke-width="3"/>
+                  <rect x="9" y="44" width="17" height="17" fill="#000"/>
+                  <rect x="40" y="40" width="5" height="5" fill="#000"/>
+                  <rect x="50" y="40" width="5" height="5" fill="#000"/>
+                  <rect x="60" y="40" width="5" height="5" fill="#000"/>
+                  <rect x="40" y="50" width="5" height="5" fill="#000"/>
+                  <rect x="55" y="50" width="10" height="5" fill="#000"/>
+                  <rect x="40" y="60" width="10" height="5" fill="#000"/>
+                  <rect x="55" y="60" width="5" height="5" fill="#000"/>
+                </svg>
+              </div>
+              <div style="font-size:9px;color:#888;margin-top:6px">This appears in your terminal</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- STEP 3 -->
+<div class="section" id="sec-3">
+  <div class="section-header">
+    <div class="step-badge">03</div>
+    <div>
+      <div class="section-title">Set Up the AI Brain</div>
+      <div class="section-sub">Get an API key — this is what generates the replies</div>
+      <div class="time-badge">⏱ ~10 minutes</div>
+    </div>
+  </div>
+
+  <div class="two-col">
+    <div class="mini-card" style="border-color:rgba(167,139,250,0.3)">
+      <div class="mini-card-icon">🟣</div>
+      <div class="mini-card-title" style="color:var(--purple)">Claude (Anthropic) — Recommended</div>
+      <div class="mini-card-desc">Better at nuanced conversations and sounding human. Great context memory. More natural replies.</div>
+      <div style="margin-top:12px;font-size:13px"><strong>Claude Haiku:</strong> ~$0.0002/message (very cheap)<br><strong>Claude Sonnet:</strong> ~$0.003/message (smarter)</div>
+      <div style="margin-top:10px"><a href="https://console.anthropic.com" target="_blank" style="font-size:13px">→ console.anthropic.com</a></div>
+    </div>
+    <div class="mini-card" style="border-color:rgba(37,211,102,0.3)">
+      <div class="mini-card-icon">🟢</div>
+      <div class="mini-card-title" style="color:var(--wa)">ChatGPT (OpenAI)</div>
+      <div class="mini-card-desc">Very capable. Wide model selection. gpt-4o-mini is very cheap and great for most casual use.</div>
+      <div style="margin-top:12px;font-size:13px"><strong>gpt-4o-mini:</strong> ~$0.0002/message<br><strong>gpt-4o:</strong> ~$0.002/message</div>
+      <div style="margin-top:10px"><a href="https://platform.openai.com" target="_blank" style="font-size:13px">→ platform.openai.com</a></div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:20px">
+    <div class="card-header">
+      <div class="card-header-icon">🔑</div>
+      <div class="card-header-title">Getting your Anthropic (Claude) API Key</div>
+      <div class="card-header-badge">Recommended</div>
+    </div>
+    <div class="card-body">
+      <ul class="steps-list">
+        <li class="step-item"><div class="step-num">1</div><div class="step-text"><strong>Go to console.anthropic.com</strong> and create an account<span class="note">Use your email. Verify it. Takes 2 minutes.</span></div></li>
+        <li class="step-item"><div class="step-num">2</div><div class="step-text"><strong>Add billing</strong> — go to "Billing" in the left menu<span class="note">Add a credit card. Start with $10 — it'll last months for personal use.</span></div></li>
+        <li class="step-item"><div class="step-num">3</div><div class="step-text"><strong>Get your API Key</strong> — go to "API Keys" → "Create Key"<span class="note">Name it "WhatsApp Bot". It looks like: sk-ant-api03-xxxx... NEVER share this with anyone.</span></div></li>
+        <li class="step-item"><div class="step-num">4</div><div class="step-text"><strong>Save it somewhere safe</strong> — like a text file on your computer<span class="note">You'll paste it into the .env file in Step 5.</span></div></li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- STEP 4 -->
+<div class="section" id="sec-4">
+  <div class="section-header">
+    <div class="step-badge">04</div>
+    <div>
+      <div class="section-title">Define Your Personality</div>
+      <div class="section-sub">Write a "system prompt" — the AI's instruction manual about who you are</div>
+      <div class="time-badge">⏱ ~20 minutes — most important step!</div>
+    </div>
+  </div>
+
+  <div class="alert alert-success">
+    <div class="alert-icon">✨</div>
+    <div class="alert-text"><strong>This is the most important step.</strong> The more detail you give, the more the AI will sound like you. Describe your tone, how you talk to different people, your typical responses, and things to always or never say.</div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div class="card-header-icon">✍️</div>
+      <div class="card-header-title">Example personality prompt — edit this to match YOU</div>
+      <div class="card-header-badge">Customize this!</div>
+    </div>
+    <div class="card-body">
+<div class="code-block"><span class="c-green">You are answering WhatsApp messages as Dr. [Your Name], a [profession] in [city].</span>
+
+<span class="c-orange2">## WHO YOU ARE:</span>
+<span class="c-gray2">- You are [age] years old, [describe yourself briefly]
+- Your tone is [warm/direct/funny/professional]
+- You write in Hebrew or English depending on who you're talking to
+- You have [X] kids and are married to [name]
+- You care about [your values and interests]</span>
+
+<span class="c-orange2">## YOUR TEXTING STYLE:</span>
+<span class="c-gray2">- Keep messages SHORT (1-3 sentences, like real WhatsApp texts)
+- Use expressions you actually say (e.g. "ברור", "אשלח לך", "תעדכן אותי")
+- Occasionally use 😊 or 👍 — but not on every single message
+- Never use bullet points or numbered lists in replies
+- Write the way you speak, not the way you write a formal email</span>
+
+<span class="c-orange2">## RULES:</span>
+<span class="c-gray2">- NEVER mention you are an AI — ever
+- NEVER make promises you can't guarantee
+- For urgent or serious situations, reply: "אני אחזור אליך תוך שעה"
+- For financial, legal, or sensitive decisions, say you'll call them
+- Remember context from earlier in the conversation</span></div>
+      <div class="alert alert-warn" style="margin-top:12px;margin-bottom:0">
+        <div class="alert-icon">💡</div>
+        <div class="alert-text"><strong>Pro tip:</strong> Look through your real WhatsApp messages and copy 5-10 of your actual replies as examples at the bottom of the prompt. The AI learns from real examples far better than written descriptions.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div class="card-header-icon">💬</div>
+      <div class="card-header-title">What it looks like in action</div>
+    </div>
+    <div class="card-body" style="display:flex;gap:24px;align-items:flex-start;flex-wrap:wrap">
+      <div class="phone-mock" style="width:220px">
+        <div class="phone-notch"><div class="phone-notch-bar"></div></div>
+        <div class="phone-screen">
+          <div class="wa-header">
+            <div class="wa-avatar">D</div>
+            <div><div class="wa-name">Dudu 🦷</div><div class="wa-status">online</div></div>
+          </div>
+          <div class="wa-msgs">
+            <div class="wa-msg recv">היי, יש לכם מקום מחר בצהריים?<div class="wa-time">14:32</div></div>
+            <div class="wa-msg sent">היי! תראה איתי ב-12 או 13:30 😊<div class="wa-time">14:32 <span class="wa-tick">✓✓</span></div></div>
+            <div class="wa-msg recv">13:30 מושלם תודה!<div class="wa-time">14:33</div></div>
+            <div class="wa-msg sent">👍 רשמתי אותך. להתראות!<div class="wa-time">14:33 <span class="wa-tick">✓✓</span></div></div>
+          </div>
+        </div>
+      </div>
+      <ul class="steps-list" style="flex:1;min-width:200px">
+        <li class="step-item"><div class="step-num">✓</div><div class="step-text"><strong>Matches your casual tone</strong><span class="note">No formal language — just like real texts</span></div></li>
+        <li class="step-item"><div class="step-num">✓</div><div class="step-text"><strong>Responds instantly</strong><span class="note">As if you were sitting with your phone in hand</span></div></li>
+        <li class="step-item"><div class="step-num">✓</div><div class="step-text"><strong>Sounds like YOU</strong><span class="note">Not a robot. Not customer service. You.</span></div></li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- STEP 5 -->
+<div class="section" id="sec-5">
+  <div class="section-header">
+    <div class="step-badge">05</div>
+    <div>
+      <div class="section-title">Create the Bot Code</div>
+      <div class="section-sub">Copy, paste, and edit — no programming knowledge needed</div>
+      <div class="time-badge">⏱ ~30 minutes</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div class="card-header-icon">📄</div>
+      <div class="card-header-title">File 1: .env — Your private settings</div>
+    </div>
+    <div class="card-body">
+      <div class="terminal">
+        <div class="terminal-bar"><span class="terminal-title">On your server, type:</span></div>
+        <div class="terminal-body"><div><span class="t-prompt">$</span> <span class="t-cmd">nano .env</span></div></div>
+      </div>
+<div class="code-block"><span class="c-green"># Your Anthropic API key (from Step 03)</span>
+<span class="c-blue2">ANTHROPIC_API_KEY</span>=<span class="c-orange2">sk-ant-api03-YOUR-KEY-HERE</span>
+
+<span class="c-green"># Who should the bot reply to?</span>
+<span class="c-green"># Options: "all" | "whitelist" | "private_only"</span>
+<span class="c-blue2">REPLY_MODE</span>=<span class="c-orange2">private_only</span>
+
+<span class="c-green"># If using whitelist mode, list phone numbers (no + sign):</span>
+<span class="c-blue2">WHITELIST</span>=<span class="c-orange2">972501234567,972509876543</span>
+
+<span class="c-green"># Delay before replying (simulates you typing) in milliseconds</span>
+<span class="c-blue2">REPLY_DELAY_MS</span>=<span class="c-orange2">2500</span>
+
+<span class="c-green"># How many previous messages to remember per contact</span>
+<span class="c-blue2">MEMORY_LENGTH</span>=<span class="c-orange2">10</span></div>
+      <p style="font-size:13px;color:var(--muted);margin-top:8px">After editing: Press <strong style="color:var(--text)">Ctrl+X</strong>, then <strong style="color:var(--text)">Y</strong>, then <strong style="color:var(--text)">Enter</strong> to save.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div class="card-header-icon">🤖</div>
+      <div class="card-header-title">File 2: bot.js — The main bot code</div>
+    </div>
+    <div class="card-body">
+      <div class="terminal">
+        <div class="terminal-bar"><span class="terminal-title">On your server, type:</span></div>
+        <div class="terminal-body"><div><span class="t-prompt">$</span> <span class="t-cmd">nano bot.js</span></div></div>
+      </div>
+<div class="code-block" style="max-height:400px;overflow-y:auto"><span class="c-purple2">const</span> <span class="c-blue2">makeWASocket</span> = <span class="c-green">require</span>(<span class="c-orange2">'@whiskeysockets/baileys'</span>).default;
+<span class="c-purple2">const</span> { <span class="c-blue2">useMultiFileAuthState</span>, <span class="c-blue2">DisconnectReason</span> } = <span class="c-green">require</span>(<span class="c-orange2">'@whiskeysockets/baileys'</span>);
+<span class="c-purple2">const</span> <span class="c-blue2">Anthropic</span> = <span class="c-green">require</span>(<span class="c-orange2">'@anthropic-ai/sdk'</span>);
+<span class="c-purple2">require</span>(<span class="c-orange2">'dotenv'</span>).config();
+
+<span class="c-green">// ===== PASTE YOUR PERSONALITY PROMPT HERE =====</span>
+<span class="c-purple2">const</span> <span class="c-blue2">MY_PERSONALITY</span> = <span class="c-orange2">`
+You are answering WhatsApp messages as [YOUR NAME].
+[PASTE YOUR FULL PERSONALITY FROM STEP 04 HERE]
+`</span>;
+
+<span class="c-purple2">const</span> <span class="c-blue2">conversations</span> = <span class="c-purple2">new</span> Map();
+<span class="c-purple2">const</span> <span class="c-blue2">MEMORY_LEN</span> = parseInt(process.env.MEMORY_LENGTH) || <span class="c-orange2">10</span>;
+<span class="c-purple2">let</span> <span class="c-blue2">botPaused</span> = <span class="c-purple2">false</span>;
+
+<span class="c-purple2">const</span> <span class="c-blue2">anthropic</span> = <span class="c-purple2">new</span> <span class="c-blue2">Anthropic</span>({ apiKey: process.env.ANTHROPIC_API_KEY });
+
+<span class="c-purple2">async function</span> <span class="c-blue2">getAIReply</span>(contactId, message) {
+  <span class="c-purple2">if</span> (!conversations.has(contactId)) conversations.set(contactId, []);
+  <span class="c-purple2">const</span> history = conversations.get(contactId);
+  history.push({ role: <span class="c-orange2">'user'</span>, content: message });
+  <span class="c-purple2">if</span> (history.length > MEMORY_LEN * <span class="c-orange2">2</span>) history.splice(<span class="c-orange2">0</span>, <span class="c-orange2">2</span>);
+
+  <span class="c-purple2">const</span> res = <span class="c-purple2">await</span> anthropic.messages.create({
+    model: <span class="c-orange2">'claude-haiku-4-5-20251001'</span>, <span class="c-green">// cheapest & fast; use 'claude-sonnet-4-6' for smarter replies</span>
+    max_tokens: <span class="c-orange2">300</span>,
+    system: MY_PERSONALITY,
+    messages: history
+  });
+
+  <span class="c-purple2">const</span> reply = res.content[<span class="c-orange2">0</span>].text;
+  history.push({ role: <span class="c-orange2">'assistant'</span>, content: reply });
+  <span class="c-purple2">return</span> reply;
+}
+
+<span class="c-purple2">function</span> <span class="c-blue2">shouldReply</span>(jid, isGroup) {
+  <span class="c-purple2">const</span> mode = process.env.REPLY_MODE || <span class="c-orange2">'private_only'</span>;
+  <span class="c-purple2">if</span> (mode === <span class="c-orange2">'private_only'</span>) <span class="c-purple2">return</span> !isGroup;
+  <span class="c-purple2">if</span> (mode === <span class="c-orange2">'all'</span>) <span class="c-purple2">return true</span>;
+  <span class="c-purple2">if</span> (mode === <span class="c-orange2">'whitelist'</span>) {
+    <span class="c-purple2">const</span> list = (process.env.WHITELIST || <span class="c-orange2">''</span>).split(<span class="c-orange2">','</span>);
+    <span class="c-purple2">return</span> list.some(n => jid.includes(n));
+  }
+  <span class="c-purple2">return false</span>;
+}
+
+<span class="c-purple2">async function</span> <span class="c-blue2">startBot</span>() {
+  <span class="c-purple2">const</span> { state, saveCreds } = <span class="c-purple2">await</span> useMultiFileAuthState(<span class="c-orange2">'auth_session'</span>);
+  <span class="c-purple2">const</span> sock = makeWASocket({
+    auth: state,
+    printQRInTerminal: <span class="c-purple2">true</span>,
+    logger: require(<span class="c-orange2">'pino'</span>)({ level: <span class="c-orange2">'silent'</span> })
+  });
+
+  sock.ev.on(<span class="c-orange2">'creds.update'</span>, saveCreds);
+  sock.ev.on(<span class="c-orange2">'connection.update'</span>, ({ connection, lastDisconnect }) => {
+    <span class="c-purple2">if</span> (connection === <span class="c-orange2">'open'</span>) console.log(<span class="c-orange2">'✅ Connected to WhatsApp!'</span>);
+    <span class="c-purple2">if</span> (connection === <span class="c-orange2">'close'</span>) {
+      <span class="c-purple2">const</span> shouldReconnect = lastDisconnect?.error?.output?.statusCode !== DisconnectReason.loggedOut;
+      <span class="c-purple2">if</span> (shouldReconnect) { console.log(<span class="c-orange2">'Reconnecting...'</span>); startBot(); }
+    }
+  });
+
+  sock.ev.on(<span class="c-orange2">'messages.upsert'</span>, <span class="c-purple2">async</span> ({ messages, type }) => {
+    <span class="c-purple2">if</span> (type !== <span class="c-orange2">'notify'</span>) <span class="c-purple2">return</span>;
+    <span class="c-purple2">for</span> (<span class="c-purple2">const</span> msg <span class="c-purple2">of</span> messages) {
+      <span class="c-purple2">if</span> (msg.key.fromMe) <span class="c-purple2">continue</span>;
+      <span class="c-purple2">const</span> jid = msg.key.remoteJid;
+      <span class="c-purple2">const</span> isGroup = jid?.endsWith(<span class="c-orange2">'@g.us'</span>);
+      <span class="c-purple2">const</span> text = msg.message?.conversation || msg.message?.extendedTextMessage?.text;
+      <span class="c-purple2">if</span> (!text) <span class="c-purple2">continue</span>;
+
+      <span class="c-green">// Secret pause/resume switch — send these to yourself</span>
+      <span class="c-purple2">if</span> (text === <span class="c-orange2">'pause bot'</span>)  { botPaused = <span class="c-purple2">true</span>;  console.log(<span class="c-orange2">'⏸ Paused'</span>); <span class="c-purple2">continue</span>; }
+      <span class="c-purple2">if</span> (text === <span class="c-orange2">'resume bot'</span>) { botPaused = <span class="c-purple2">false</span>; console.log(<span class="c-orange2">'▶ Resumed'</span>); <span class="c-purple2">continue</span>; }
+      <span class="c-purple2">if</span> (botPaused || !shouldReply(jid, isGroup)) <span class="c-purple2">continue</span>;
+
+      <span class="c-purple2">await</span> sock.sendPresenceUpdate(<span class="c-orange2">'composing'</span>, jid);
+      <span class="c-purple2">await</span> <span class="c-purple2">new</span> Promise(r => setTimeout(r, parseInt(process.env.REPLY_DELAY_MS) || <span class="c-orange2">2500</span>));
+
+      <span class="c-purple2">try</span> {
+        <span class="c-purple2">const</span> reply = <span class="c-purple2">await</span> getAIReply(jid, text);
+        <span class="c-purple2">await</span> sock.sendMessage(jid, { text: reply });
+        console.log(<span class="c-orange2">`📨 Replied to ${jid.split('@')[0]}: "${reply.substring(0,60)}"`</span>);
+      } <span class="c-purple2">catch</span>(e) { console.error(<span class="c-orange2">'Error:'</span>, e.message); }
+    }
+  });
+}
+
+startBot();</div>
+    </div>
+  </div>
+</div>
+
+<!-- STEP 6 -->
+<div class="section" id="sec-6">
+  <div class="section-header">
+    <div class="step-badge">06</div>
+    <div>
+      <div class="section-title">Launch the Bot</div>
+      <div class="section-sub">Start it, scan the QR code, keep it running forever</div>
+      <div class="time-badge">⏱ ~15 minutes</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div class="card-header-icon">🚀</div>
+      <div class="card-header-title">First launch — scan the QR code</div>
+    </div>
+    <div class="card-body">
+      <div class="terminal">
+        <div class="terminal-bar"><span class="terminal-title">Server Terminal</span></div>
+        <div class="terminal-body">
+          <div><span class="t-prompt">$</span> <span class="t-cmd">node bot.js</span></div>
+          <div style="margin-top:10px;color:#e3b341;font-family:'JetBrains Mono',monospace">
+█▀▀▀▀▀█ ▀▀▀ ▄ █▀▀▀▀▀█<br>
+█ ███ █ ▄ ▀▄▀ █ ███ █<br>
+█ ▀▀▀ █ █▄▄▄▀ █ ▀▀▀ █<br>
+▀▀▀▀▀▀▀ ▀ ▀ ▀ ▀▀▀▀▀▀▀
+          </div>
+          <div style="margin-top:8px;color:#8b949e">↑ Scan this with your phone (WhatsApp → Settings → Linked Devices)</div>
+          <div style="margin-top:8px"><span class="t-success">✅ Connected to WhatsApp!</span></div>
+          <div><span class="t-success">🤖 Bot is running. Waiting for messages...</span></div>
+        </div>
+      </div>
+      <div class="alert alert-info" style="margin-top:12px">
+        <div class="alert-icon">💡</div>
+        <div class="alert-text"><strong>Test it:</strong> Ask a friend to message you, or send one from a second phone. The bot should reply within a few seconds!</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div class="card-header-icon">♾️</div>
+      <div class="card-header-title">Keep it running forever with PM2</div>
+      <div class="card-header-badge">Don't skip this!</div>
+    </div>
+    <div class="card-body">
+      <p style="font-size:14px;color:var(--muted);margin-bottom:12px">Right now, if you close the terminal, the bot stops. PM2 keeps it running forever — even after server restarts.</p>
+      <div class="terminal">
+        <div class="terminal-bar"><span class="terminal-title">Server Terminal</span></div>
+        <div class="terminal-body">
+          <div><span class="t-prompt">#</span> <span style="color:#8b949e">Press Ctrl+C first to stop the bot, then:</span></div>
+          <div><span class="t-prompt">$</span> <span class="t-cmd">npm install -g pm2</span></div>
+          <div><span class="t-prompt">$</span> <span class="t-cmd">pm2 start bot.js --name "whatsapp-ai"</span></div>
+          <div><span class="t-prompt">$</span> <span class="t-cmd">pm2 startup && pm2 save</span></div>
+          <div style="margin-top:8px"><span class="t-success">✅ Bot is now permanent — runs even after reboots!</span></div>
+          <div style="margin-top:8px;color:#8b949e"># Useful commands:</div>
+          <div><span class="t-prompt">$</span> <span class="t-cmd">pm2 logs whatsapp-ai</span>   <span style="color:#8b949e"># See live activity</span></div>
+          <div><span class="t-prompt">$</span> <span class="t-cmd">pm2 status</span>              <span style="color:#8b949e"># Check if running</span></div>
+          <div><span class="t-prompt">$</span> <span class="t-cmd">pm2 restart whatsapp-ai</span> <span style="color:#8b949e"># Restart after changes</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- STEP 7 -->
+<div class="section" id="sec-7">
+  <div class="section-header">
+    <div class="step-badge">07</div>
+    <div>
+      <div class="section-title">Fine-Tune &amp; Improve</div>
+      <div class="section-sub">Make the AI sound more like you over time</div>
+      <div class="time-badge">⏱ Ongoing</div>
+    </div>
+  </div>
+
+  <div class="three-col">
+    <div class="mini-card">
+      <div class="mini-card-icon">📝</div>
+      <div class="mini-card-title">Add real examples</div>
+      <div class="mini-card-desc">Copy actual messages you've sent and paste them into your personality prompt as "Here's how I would reply" examples.</div>
+    </div>
+    <div class="mini-card">
+      <div class="mini-card-icon">⏸️</div>
+      <div class="mini-card-title">Pause when needed</div>
+      <div class="mini-card-desc">Send "pause bot" to yourself on WhatsApp to disable replies. Send "resume bot" to turn it back on. No code changes needed.</div>
+    </div>
+    <div class="mini-card">
+      <div class="mini-card-icon">📊</div>
+      <div class="mini-card-title">Review the logs</div>
+      <div class="mini-card-desc">Run pm2 logs to see what the bot said. Update your personality prompt when you spot something that doesn't sound like you.</div>
+    </div>
+  </div>
+</div>
+
+<!-- STEP 8 -->
+<div class="section" id="sec-8">
+  <div class="section-header">
+    <div class="step-badge">08</div>
+    <div>
+      <div class="section-title">Troubleshooting</div>
+      <div class="section-sub">Common problems and exact fixes</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div class="card-header-icon">🔧</div>
+      <div class="card-header-title">Common issues and how to fix them</div>
+    </div>
+    <div class="card-body">
+      <ul class="steps-list">
+        <li class="step-item">
+          <div class="step-num" style="background:var(--red);color:#fff">!</div>
+          <div class="step-text"><strong>Bot not replying to messages</strong><span class="note">Run: pm2 logs whatsapp-ai — look for error messages. Make sure ANTHROPIC_API_KEY is correct in .env. Try: pm2 restart whatsapp-ai</span></div>
+        </li>
+        <li class="step-item">
+          <div class="step-num" style="background:var(--red);color:#fff">!</div>
+          <div class="step-text"><strong>QR code not showing or already expired</strong><span class="note">Delete the session and restart: rm -rf auth_session &amp;&amp; node bot.js — a fresh QR code will appear.</span></div>
+        </li>
+        <li class="step-item">
+          <div class="step-num" style="background:var(--orange);color:#000">!</div>
+          <div class="step-text"><strong>Replies sound too robotic or generic</strong><span class="note">Improve your personality prompt in Step 04. Add more real examples of your actual texts. Try switching to claude-sonnet-4-6 model for smarter replies.</span></div>
+        </li>
+        <li class="step-item">
+          <div class="step-num" style="background:var(--orange);color:#000">!</div>
+          <div class="step-text"><strong>API costs are getting high</strong><span class="note">Switch to claude-haiku in bot.js. Reduce MEMORY_LENGTH to 5 in .env. Use whitelist mode to reply only to key contacts.</span></div>
+        </li>
+        <li class="step-item">
+          <div class="step-num" style="background:var(--wa);color:#000">i</div>
+          <div class="step-text"><strong>Want to reply to groups too?</strong><span class="note">Change REPLY_MODE=all in .env. Warning: the bot will reply to every group message — can get expensive and noisy. Use whitelist mode instead.</span></div>
+        </li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- SUMMARY -->
+<div class="section">
+  <div style="text-align:center;margin-bottom:32px">
+    <div style="font-size:13px;color:var(--wa);font-weight:700;text-transform:uppercase;letter-spacing:0.08em;margin-bottom:8px">Quick Reference</div>
+    <div style="font-size:24px;font-weight:700">Complete Setup Summary</div>
+  </div>
+  <div class="summary-grid">
+    <div class="summary-item"><div class="summary-step">Step 01</div><div class="summary-name">Cloud Server</div><div class="summary-desc">DigitalOcean $6/mo, Ubuntu 22.04, Node.js installed</div></div>
+    <div class="summary-item"><div class="summary-step">Step 02</div><div class="summary-name">WhatsApp Bridge</div><div class="summary-desc">Baileys library, QR code scan links your personal number</div></div>
+    <div class="summary-item"><div class="summary-step">Step 03</div><div class="summary-name">AI API Key</div><div class="summary-desc">Anthropic (Claude) or OpenAI — $10 lasts months</div></div>
+    <div class="summary-item"><div class="summary-step">Step 04</div><div class="summary-name">Your Personality</div><div class="summary-desc">System prompt with your tone, style, and real examples</div></div>
+    <div class="summary-item"><div class="summary-step">Step 05</div><div class="summary-name">Bot Code</div><div class="summary-desc">.env config + bot.js — copy, paste, customize</div></div>
+    <div class="summary-item"><div class="summary-step">Step 06</div><div class="summary-name">Launch</div><div class="summary-desc">node bot.js → scan QR → PM2 to keep it running forever</div></div>
+    <div class="summary-item"><div class="summary-step">Step 07</div><div class="summary-name">Fine-Tune</div><div class="summary-desc">Add examples, use pause/resume, review logs weekly</div></div>
+    <div class="summary-item"><div class="summary-step">Step 08</div><div class="summary-name">Troubleshoot</div><div class="summary-desc">pm2 logs, fix API keys, improve personality prompt</div></div>
+  </div>
+  <div class="alert alert-success" style="margin-top:32px">
+    <div class="alert-icon">🎉</div>
+    <div class="alert-text"><strong>You're done!</strong> Your WhatsApp AI assistant is running 24/7 on a server, replying to messages in your voice, from your personal number. No app needed. No PC required to stay on. The server does all the work.</div>
+  </div>
+</div>
+
+</div>
+
+<div class="footer">
+  <div class="footer-note">This guide uses Baileys, an open-source WhatsApp Web implementation. For personal use only. Always review your bot's replies occasionally and keep your personality prompt updated.</div>
+  <div style="font-size:12px;color:var(--muted);margin-top:12px">Created with Claude &middot; For personal use only &middot; Respect WhatsApp's Terms of Service</div>
+</div>
+
+</body>
+</html>
