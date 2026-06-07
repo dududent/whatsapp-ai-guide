@@ -270,98 +270,345 @@ a:hover{text-decoration:underline}
   <div class="section-header">
     <div class="step-badge">01</div>
     <div>
-      <div class="section-title">Get a Cloud Server (VPS)</div>
-      <div class="section-sub">This is the computer that runs your assistant 24/7 — not yours</div>
-      <div class="time-badge">⏱ ~20 minutes</div>
+      <div class="section-title">Choose Your Server</div>
+      <div class="section-sub">Pick the option that fits you — cloud VPS or your own Synology NAS</div>
+      <div class="time-badge">⏱ ~20–45 minutes depending on option</div>
     </div>
   </div>
 
   <div class="alert alert-info">
     <div class="alert-icon">ℹ️</div>
-    <div class="alert-text"><strong>What is a VPS?</strong> A Virtual Private Server is like renting a small computer in a data center. It runs all the time, even when you close your laptop. We need this so the AI is always online to answer messages.</div>
+    <div class="alert-text"><strong>What is a server?</strong> The bot needs a computer that runs 24/7, even when yours is off. You have two choices: rent one in the cloud for ~$6/month, or use your Synology NAS which is already running at home.</div>
   </div>
 
-  <div class="three-col" style="margin-bottom:20px">
-    <div class="mini-card">
-      <div class="mini-card-icon">🟢</div>
-      <div class="mini-card-title">DigitalOcean</div>
-      <div class="mini-card-desc"><strong style="color:var(--wa)">Best for beginners.</strong> $6/month. Very clean interface. Free $200 credit with new account.</div>
-      <div style="margin-top:10px"><a href="https://digitalocean.com" target="_blank" style="font-size:13px">→ digitalocean.com</a></div>
-    </div>
-    <div class="mini-card">
-      <div class="mini-card-icon">🔵</div>
-      <div class="mini-card-title">Vultr</div>
-      <div class="mini-card-desc">$5/month. Also beginner-friendly. Good performance in EU/Israel region.</div>
-      <div style="margin-top:10px"><a href="https://vultr.com" target="_blank" style="font-size:13px">→ vultr.com</a></div>
-    </div>
-    <div class="mini-card">
-      <div class="mini-card-icon">🟠</div>
-      <div class="mini-card-title">Hetzner</div>
-      <div class="mini-card-desc">€4/month. Cheapest option. European data centers. Excellent value.</div>
-      <div style="margin-top:10px"><a href="https://hetzner.com" target="_blank" style="font-size:13px">→ hetzner.com</a></div>
-    </div>
+  <!-- OPTION TOGGLE -->
+  <div style="display:flex;gap:12px;margin-bottom:24px;flex-wrap:wrap">
+    <button onclick="showOption('vps')" id="btn-vps"
+      style="flex:1;min-width:200px;padding:16px 20px;border-radius:14px;border:2px solid rgba(37,211,102,0.5);background:rgba(37,211,102,0.1);color:var(--wa);font-family:inherit;font-size:15px;font-weight:600;cursor:pointer;transition:all 0.2s;text-align:left">
+      ☁️ Option A — Cloud VPS
+      <div style="font-size:12px;font-weight:400;color:var(--muted);margin-top:4px">$6/month · Easiest setup · Works anywhere</div>
+    </button>
+    <button onclick="showOption('nas')" id="btn-nas"
+      style="flex:1;min-width:200px;padding:16px 20px;border-radius:14px;border:2px solid var(--border);background:var(--surface2);color:var(--text);font-family:inherit;font-size:15px;font-weight:600;cursor:pointer;transition:all 0.2s;text-align:left">
+      🖴 Option B — Synology NAS
+      <div style="font-size:12px;font-weight:400;color:var(--muted);margin-top:4px">$0/month · Use what you already own · DS720+ or similar</div>
+    </button>
   </div>
 
-  <div class="card">
-    <div class="card-header">
-      <div class="card-header-icon">🖥️</div>
-      <div class="card-header-title">Setting up DigitalOcean (recommended for beginners)</div>
-      <div class="card-header-badge">Step by step</div>
+  <!-- ===== OPTION A: CLOUD VPS ===== -->
+  <div id="panel-vps">
+    <div class="three-col" style="margin-bottom:20px">
+      <div class="mini-card">
+        <div class="mini-card-icon">🟢</div>
+        <div class="mini-card-title">DigitalOcean</div>
+        <div class="mini-card-desc"><strong style="color:var(--wa)">Best for beginners.</strong> $6/month. Very clean interface. Free $200 credit with new account.</div>
+        <div style="margin-top:10px"><a href="https://digitalocean.com" target="_blank" style="font-size:13px">→ digitalocean.com</a></div>
+      </div>
+      <div class="mini-card">
+        <div class="mini-card-icon">🔵</div>
+        <div class="mini-card-title">Vultr</div>
+        <div class="mini-card-desc">$5/month. Also beginner-friendly. Good performance in EU/Israel region.</div>
+        <div style="margin-top:10px"><a href="https://vultr.com" target="_blank" style="font-size:13px">→ vultr.com</a></div>
+      </div>
+      <div class="mini-card">
+        <div class="mini-card-icon">🟠</div>
+        <div class="mini-card-title">Hetzner</div>
+        <div class="mini-card-desc">€4/month. Cheapest option. European data centers. Excellent value.</div>
+        <div style="margin-top:10px"><a href="https://hetzner.com" target="_blank" style="font-size:13px">→ hetzner.com</a></div>
+      </div>
     </div>
-    <div class="card-body">
-      <ul class="steps-list">
-        <li class="step-item"><div class="step-num">1</div><div class="step-text"><strong>Go to digitalocean.com and click "Sign Up"</strong><span class="note">Use your email or sign in with Google. You'll need a credit card but won't be charged during the free trial period.</span></div></li>
-        <li class="step-item"><div class="step-num">2</div><div class="step-text"><strong>Create a new Droplet</strong> (DigitalOcean's name for a server)<span class="note">Click the green "Create" button in the top right → Select "Droplets"</span></div></li>
-        <li class="step-item"><div class="step-num">3</div><div class="step-text"><strong>Choose these settings:</strong><span class="note">Region: Frankfurt or Amsterdam · Image: Ubuntu 22.04 · Plan: Basic $6/month (1GB RAM) · Authentication: Password (easier for beginners)</span></div></li>
-        <li class="step-item"><div class="step-num">4</div><div class="step-text"><strong>Click "Create Droplet" and wait ~1 minute</strong><span class="note">You'll get an IP address like 134.209.45.12 — save this! This is your server's address.</span></div></li>
-        <li class="step-item"><div class="step-num">5</div><div class="step-text"><strong>Connect to your server using a terminal</strong><span class="note">Windows: Download PuTTY from putty.org. Mac: Open Terminal app. Both: use the command below.</span></div></li>
-      </ul>
-    </div>
-  </div>
 
-  <div class="card">
-    <div class="card-header">
-      <div class="card-header-icon">💻</div>
-      <div class="card-header-title">Connecting to your server for the first time</div>
+    <div class="card">
+      <div class="card-header">
+        <div class="card-header-icon">🖥️</div>
+        <div class="card-header-title">Setting up DigitalOcean (recommended for beginners)</div>
+        <div class="card-header-badge">Step by step</div>
+      </div>
+      <div class="card-body">
+        <ul class="steps-list">
+          <li class="step-item"><div class="step-num">1</div><div class="step-text"><strong>Go to digitalocean.com and click "Sign Up"</strong><span class="note">Use your email or sign in with Google. You'll need a credit card but won't be charged during the free trial period.</span></div></li>
+          <li class="step-item"><div class="step-num">2</div><div class="step-text"><strong>Create a new Droplet</strong> (DigitalOcean's name for a server)<span class="note">Click the green "Create" button in the top right → Select "Droplets"</span></div></li>
+          <li class="step-item"><div class="step-num">3</div><div class="step-text"><strong>Choose these settings:</strong><span class="note">Region: Frankfurt or Amsterdam · Image: Ubuntu 22.04 · Plan: Basic $6/month (1GB RAM) · Authentication: Password (easier for beginners)</span></div></li>
+          <li class="step-item"><div class="step-num">4</div><div class="step-text"><strong>Click "Create Droplet" and wait ~1 minute</strong><span class="note">You'll get an IP address like 134.209.45.12 — save this! This is your server's address.</span></div></li>
+          <li class="step-item"><div class="step-num">5</div><div class="step-text"><strong>Connect to your server using a terminal</strong><span class="note">Windows: Download PuTTY from putty.org. Mac: Open Terminal app. Both: use the command below.</span></div></li>
+        </ul>
+      </div>
     </div>
-    <div class="card-body">
-      <div class="terminal">
-        <div class="terminal-bar"><span class="terminal-title">Terminal / PuTTY</span></div>
-        <div class="terminal-body">
-          <div><span class="t-prompt">$</span> <span class="t-cmd">ssh root@YOUR_SERVER_IP</span></div>
-          <div style="color:#8b949e"># Replace with your actual IP, for example:</div>
-          <div><span class="t-prompt">$</span> <span class="t-cmd">ssh root@134.209.45.12</span></div>
-          <div style="margin-top:8px;color:#8b949e">Are you sure you want to continue? (yes/no)</div>
-          <div><span class="t-prompt">→</span> <span class="t-cmd">yes</span></div>
-          <div style="margin-top:8px"><span class="t-success">Welcome to Ubuntu 22.04!</span></div>
-          <div><span class="t-success">root@your-server:~# ← You're in!</span></div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="card-header-icon">💻</div>
+        <div class="card-header-title">Connecting to your server for the first time</div>
+      </div>
+      <div class="card-body">
+        <div class="terminal">
+          <div class="terminal-bar"><span class="terminal-title">Terminal / PuTTY</span></div>
+          <div class="terminal-body">
+            <div><span class="t-prompt">$</span> <span class="t-cmd">ssh root@YOUR_SERVER_IP</span></div>
+            <div style="color:#8b949e"># Replace with your actual IP, for example:</div>
+            <div><span class="t-prompt">$</span> <span class="t-cmd">ssh root@134.209.45.12</span></div>
+            <div style="margin-top:8px;color:#8b949e">Are you sure you want to continue? (yes/no)</div>
+            <div><span class="t-prompt">→</span> <span class="t-cmd">yes</span></div>
+            <div style="margin-top:8px"><span class="t-success">Welcome to Ubuntu 22.04!</span></div>
+            <div><span class="t-success">root@your-server:~# ← You're in!</span></div>
+          </div>
         </div>
       </div>
     </div>
-  </div>
 
-  <div class="card">
-    <div class="card-header">
-      <div class="card-header-icon">⚙️</div>
-      <div class="card-header-title">Install Node.js on your server</div>
-      <div class="card-header-badge">Copy &amp; paste</div>
-    </div>
-    <div class="card-body">
-      <div class="terminal">
-        <div class="terminal-bar"><span class="terminal-title">Server Terminal — copy each line and press Enter</span></div>
-        <div class="terminal-body">
-          <div><span class="t-prompt">#</span> <span style="color:#8b949e">Update the server first</span></div>
-          <div><span class="t-prompt">$</span> <span class="t-cmd">apt update && apt upgrade -y</span></div>
-          <div style="margin-top:8px"><span class="t-prompt">#</span> <span style="color:#8b949e">Install Node.js 20</span></div>
-          <div><span class="t-prompt">$</span> <span class="t-cmd">curl -fsSL https://deb.nodesource.com/setup_20.x | bash -</span></div>
-          <div><span class="t-prompt">$</span> <span class="t-cmd">apt install -y nodejs</span></div>
-          <div style="margin-top:8px"><span class="t-prompt">#</span> <span style="color:#8b949e">Verify installation</span></div>
-          <div><span class="t-prompt">$</span> <span class="t-cmd">node --version</span></div>
-          <div><span class="t-success">v20.11.0  ← You should see something like this</span></div>
+    <div class="card">
+      <div class="card-header">
+        <div class="card-header-icon">⚙️</div>
+        <div class="card-header-title">Install Node.js on your server</div>
+        <div class="card-header-badge">Copy &amp; paste</div>
+      </div>
+      <div class="card-body">
+        <div class="terminal">
+          <div class="terminal-bar"><span class="terminal-title">Server Terminal — copy each line and press Enter</span></div>
+          <div class="terminal-body">
+            <div><span class="t-prompt">#</span> <span style="color:#8b949e">Update the server first</span></div>
+            <div><span class="t-prompt">$</span> <span class="t-cmd">apt update && apt upgrade -y</span></div>
+            <div style="margin-top:8px"><span class="t-prompt">#</span> <span style="color:#8b949e">Install Node.js 20</span></div>
+            <div><span class="t-prompt">$</span> <span class="t-cmd">curl -fsSL https://deb.nodesource.com/setup_20.x | bash -</span></div>
+            <div><span class="t-prompt">$</span> <span class="t-cmd">apt install -y nodejs</span></div>
+            <div style="margin-top:8px"><span class="t-prompt">#</span> <span style="color:#8b949e">Verify installation</span></div>
+            <div><span class="t-prompt">$</span> <span class="t-cmd">node --version</span></div>
+            <div><span class="t-success">v20.11.0  ← You should see something like this</span></div>
+          </div>
         </div>
       </div>
     </div>
-  </div>
+  </div><!-- end panel-vps -->
+
+  <!-- ===== OPTION B: SYNOLOGY NAS ===== -->
+  <div id="panel-nas" style="display:none">
+
+    <div class="alert alert-success">
+      <div class="alert-icon">🖴</div>
+      <div class="alert-text"><strong>You already own the hardware!</strong> Your Synology DS720+ (or any DS-series NAS) can run the WhatsApp bot inside a Docker container — no monthly cloud cost, no extra hardware, runs 24/7 just like a VPS. The bot uses almost no resources: under 100MB RAM and near-zero CPU.</div>
+    </div>
+
+    <div class="two-col" style="margin-bottom:20px">
+      <div class="mini-card" style="border-color:rgba(37,211,102,0.3)">
+        <div class="mini-card-icon">✅</div>
+        <div class="mini-card-title" style="color:var(--wa)">Pros of using your NAS</div>
+        <div class="mini-card-desc" style="line-height:2">
+          • $0/month running cost<br>
+          • Already powered on 24/7<br>
+          • Data stays in your home<br>
+          • DS720+ has plenty of RAM<br>
+          • Docker is built into DSM
+        </div>
+      </div>
+      <div class="mini-card" style="border-color:rgba(255,140,66,0.3)">
+        <div class="mini-card-icon">⚠️</div>
+        <div class="mini-card-title" style="color:var(--orange)">Things to consider</div>
+        <div class="mini-card-desc" style="line-height:2">
+          • Needs port-forwarding or DDNS<br>
+          • Internet outage = bot offline<br>
+          • Slightly more setup steps<br>
+          • NAS must stay powered on<br>
+          • Home IP may change (use DDNS)
+        </div>
+      </div>
+    </div>
+
+    <!-- PART 1: Enable Docker -->
+    <div class="card">
+      <div class="card-header">
+        <div class="card-header-icon">🐳</div>
+        <div class="card-header-title">Part 1 — Enable Docker (Container Manager) on your NAS</div>
+        <div class="card-header-badge">DSM 7 steps</div>
+      </div>
+      <div class="card-body">
+        <div class="alert alert-info" style="margin-top:0">
+          <div class="alert-icon">ℹ️</div>
+          <div class="alert-text"><strong>What is Docker?</strong> Docker lets your NAS run small self-contained apps called "containers". Think of it like installing an app, but much more powerful. The WhatsApp bot runs inside one of these containers.</div>
+        </div>
+        <ul class="steps-list">
+          <li class="step-item"><div class="step-num">1</div><div class="step-text"><strong>Log in to your NAS web interface</strong><span class="note">Open your browser → go to your NAS address, usually: 192.168.1.X:5000 (find it in your router, or use find.synology.com)</span></div></li>
+          <li class="step-item"><div class="step-num">2</div><div class="step-text"><strong>Open Package Center</strong><span class="note">Click the grid icon (top left) → Package Center. This is like the App Store for your NAS.</span></div></li>
+          <li class="step-item"><div class="step-num">3</div><div class="step-text"><strong>Search for "Container Manager" and install it</strong><span class="note">On older DSM versions it may be called "Docker". Click Install → Accept. Takes 2–3 minutes.</span></div></li>
+          <li class="step-item"><div class="step-num">4</div><div class="step-text"><strong>Open Container Manager from the main menu</strong><span class="note">You'll see it in the app grid after installation. Keep it open — we'll use it in Part 3.</span></div></li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- PART 2: Enable SSH -->
+    <div class="card">
+      <div class="card-header">
+        <div class="card-header-icon">🔐</div>
+        <div class="card-header-title">Part 2 — Enable SSH so you can type commands on your NAS</div>
+      </div>
+      <div class="card-body">
+        <ul class="steps-list">
+          <li class="step-item"><div class="step-num">1</div><div class="step-text"><strong>Go to Control Panel → Terminal &amp; SNMP</strong><span class="note">In your DSM web interface, click the main menu → Control Panel → search for "Terminal"</span></div></li>
+          <li class="step-item"><div class="step-num">2</div><div class="step-text"><strong>Check "Enable SSH service" → Apply</strong><span class="note">Leave the port as 22 (default). Click Apply. SSH is now on.</span></div></li>
+          <li class="step-item"><div class="step-num">3</div><div class="step-text"><strong>Connect to your NAS from your computer</strong><span class="note">Open Terminal (Mac) or PuTTY (Windows). Use your NAS local IP and your admin username.</span></div></li>
+        </ul>
+        <div class="terminal">
+          <div class="terminal-bar"><span class="terminal-title">Terminal / PuTTY — connect to your NAS</span></div>
+          <div class="terminal-body">
+            <div><span class="t-prompt">$</span> <span class="t-cmd">ssh admin@192.168.1.X</span>  <span style="color:#8b949e"># Use your NAS local IP</span></div>
+            <div style="color:#8b949e">admin@192.168.1.X's password: ← type your NAS password</div>
+            <div style="margin-top:8px"><span class="t-success">admin@DiskStation:~$ ← You're in!</span></div>
+            <div style="margin-top:8px;color:#8b949e"># Switch to root (admin on Synology)</div>
+            <div><span class="t-prompt">$</span> <span class="t-cmd">sudo -i</span></div>
+            <div><span class="t-success">root@DiskStation:~#</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PART 3: Create the Docker Container -->
+    <div class="card">
+      <div class="card-header">
+        <div class="card-header-icon">📦</div>
+        <div class="card-header-title">Part 3 — Create the bot folder and run it in Docker</div>
+        <div class="card-header-badge">The main setup</div>
+      </div>
+      <div class="card-body">
+        <div class="terminal">
+          <div class="terminal-bar"><span class="terminal-title">NAS Terminal (after SSH in as root)</span></div>
+          <div class="terminal-body">
+            <div><span class="t-prompt">#</span> <span style="color:#8b949e">Create a dedicated folder on your NAS volume</span></div>
+            <div><span class="t-prompt">$</span> <span class="t-cmd">mkdir -p /volume1/docker/whatsapp-ai</span></div>
+            <div><span class="t-prompt">$</span> <span class="t-cmd">cd /volume1/docker/whatsapp-ai</span></div>
+            <div style="margin-top:8px"><span class="t-prompt">#</span> <span style="color:#8b949e">Create the .env file (same as Step 5 of this guide)</span></div>
+            <div><span class="t-prompt">$</span> <span class="t-cmd">nano .env</span>  <span style="color:#8b949e"># paste your settings, save with Ctrl+X then Y</span></div>
+            <div style="margin-top:8px"><span class="t-prompt">#</span> <span style="color:#8b949e">Create the bot.js file (same as Step 5 of this guide)</span></div>
+            <div><span class="t-prompt">$</span> <span class="t-cmd">nano bot.js</span>  <span style="color:#8b949e"># paste the full bot code, save with Ctrl+X then Y</span></div>
+            <div style="margin-top:8px"><span class="t-prompt">#</span> <span style="color:#8b949e">Create a package.json for the project</span></div>
+            <div><span class="t-prompt">$</span> <span class="t-cmd">nano package.json</span></div>
+          </div>
+        </div>
+
+        <p style="font-size:14px;color:var(--muted);margin:12px 0 8px">Paste this into package.json:</p>
+        <div class="code-block">{
+  "name": "whatsapp-ai",
+  "version": "1.0.0",
+  "main": "bot.js",
+  "scripts": { "start": "node bot.js" },
+  "dependencies": {
+    "@whiskeysockets/baileys": "latest",
+    "@anthropic-ai/sdk": "latest",
+    "dotenv": "latest",
+    "pino": "latest",
+    "qrcode-terminal": "latest"
+  }
+}</div>
+
+        <p style="font-size:14px;color:var(--muted);margin:16px 0 8px">Now create the Dockerfile:</p>
+        <div class="terminal">
+          <div class="terminal-bar"><span class="terminal-title">NAS Terminal</span></div>
+          <div class="terminal-body">
+            <div><span class="t-prompt">$</span> <span class="t-cmd">nano Dockerfile</span></div>
+          </div>
+        </div>
+        <div class="code-block"><span style="color:#57ab5a">FROM</span> node:20-alpine
+<span style="color:#57ab5a">WORKDIR</span> /app
+<span style="color:#57ab5a">COPY</span> package.json .
+<span style="color:#57ab5a">RUN</span> npm install
+<span style="color:#57ab5a">COPY</span> . .
+<span style="color:#57ab5a">CMD</span> ["node", "bot.js"]</div>
+
+        <p style="font-size:14px;color:var(--muted);margin:16px 0 8px">Build the image and run the container:</p>
+        <div class="terminal">
+          <div class="terminal-bar"><span class="terminal-title">NAS Terminal — build and launch</span></div>
+          <div class="terminal-body">
+            <div><span class="t-prompt">#</span> <span style="color:#8b949e">Build the Docker image (takes 2-3 minutes first time)</span></div>
+            <div><span class="t-prompt">$</span> <span class="t-cmd">docker build -t whatsapp-ai .</span></div>
+            <div style="margin-top:8px;color:#57ab5a">Successfully built abc12345</div>
+            <div style="margin-top:8px"><span class="t-prompt">#</span> <span style="color:#8b949e">Run the container — first time shows QR code</span></div>
+            <div><span class="t-prompt">$</span> <span class="t-cmd">docker run -it --name whatsapp-ai \</span></div>
+            <div style="padding-left:20px"><span class="t-cmd">-v /volume1/docker/whatsapp-ai/auth_session:/app/auth_session \</span></div>
+            <div style="padding-left:20px"><span class="t-cmd">--env-file .env \</span></div>
+            <div style="padding-left:20px"><span class="t-cmd">--restart unless-stopped \</span></div>
+            <div style="padding-left:20px"><span class="t-cmd">whatsapp-ai</span></div>
+            <div style="margin-top:10px;color:#e3b341">█▀▀▀▀▀█ ▀▀▀ ▄ █▀▀▀▀▀█</div>
+            <div style="color:#e3b341">█ ███ █ ▄ ▀▄▀ █ ███ █</div>
+            <div style="color:#e3b341">▀▀▀▀▀▀▀ ▀ ▀ ▀ ▀▀▀▀▀▀▀</div>
+            <div style="margin-top:8px;color:#8b949e">↑ Scan this QR with your phone (WhatsApp → Linked Devices)</div>
+            <div style="margin-top:8px"><span class="t-success">✅ Connected to WhatsApp!</span></div>
+          </div>
+        </div>
+
+        <div class="alert alert-info" style="margin-top:16px">
+          <div class="alert-icon">💡</div>
+          <div class="alert-text"><strong>After scanning the QR code:</strong> Press Ctrl+C to stop it, then restart in background mode so it keeps running without a terminal window open:</div>
+        </div>
+        <div class="terminal">
+          <div class="terminal-bar"><span class="terminal-title">Run permanently in background</span></div>
+          <div class="terminal-body">
+            <div><span class="t-prompt">$</span> <span class="t-cmd">docker rm whatsapp-ai</span>  <span style="color:#8b949e"># Remove the old container</span></div>
+            <div><span class="t-prompt">$</span> <span class="t-cmd">docker run -d --name whatsapp-ai \</span></div>
+            <div style="padding-left:20px"><span class="t-cmd">-v /volume1/docker/whatsapp-ai/auth_session:/app/auth_session \</span></div>
+            <div style="padding-left:20px"><span class="t-cmd">--env-file /volume1/docker/whatsapp-ai/.env \</span></div>
+            <div style="padding-left:20px"><span class="t-cmd">--restart unless-stopped \</span></div>
+            <div style="padding-left:20px"><span class="t-cmd">whatsapp-ai</span></div>
+            <div style="margin-top:8px"><span class="t-success">✅ Running in background — bot is live 24/7!</span></div>
+            <div style="margin-top:8px;color:#8b949e"># Useful commands:</div>
+            <div><span class="t-prompt">$</span> <span class="t-cmd">docker logs -f whatsapp-ai</span>   <span style="color:#8b949e"># Watch live activity</span></div>
+            <div><span class="t-prompt">$</span> <span class="t-cmd">docker restart whatsapp-ai</span>    <span style="color:#8b949e"># Restart after changes</span></div>
+            <div><span class="t-prompt">$</span> <span class="t-cmd">docker stop whatsapp-ai</span>       <span style="color:#8b949e"># Stop the bot</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PART 4: Remote Access -->
+    <div class="card">
+      <div class="card-header">
+        <div class="card-header-icon">🌐</div>
+        <div class="card-header-title">Part 4 — Access your NAS from outside your home (DDNS)</div>
+        <div class="card-header-badge">Optional but recommended</div>
+      </div>
+      <div class="card-body">
+        <div class="alert alert-warn" style="margin-top:0">
+          <div class="alert-icon">ℹ️</div>
+          <div class="alert-text"><strong>Why do you need this?</strong> The bot connects OUT to WhatsApp — it doesn't need to be reachable from outside. So DDNS is only needed if you want to manage your NAS remotely (SSH from outside home, check logs etc). If you only access the NAS from your home network, you can skip this part.</div>
+        </div>
+        <ul class="steps-list">
+          <li class="step-item"><div class="step-num">1</div><div class="step-text"><strong>Open Control Panel → External Access → DDNS</strong><span class="note">In DSM web interface → Control Panel → External Access → DDNS tab</span></div></li>
+          <li class="step-item"><div class="step-num">2</div><div class="step-text"><strong>Click Add and choose "Synology" as provider</strong><span class="note">Synology gives you a free address like yourname.synology.me — no account needed beyond your Synology ID</span></div></li>
+          <li class="step-item"><div class="step-num">3</div><div class="step-text"><strong>Enter a hostname</strong> — for example: <em>dududent.synology.me</em><span class="note">This becomes your permanent NAS address even if your home internet IP changes</span></div></li>
+          <li class="step-item"><div class="step-num">4</div><div class="step-text"><strong>Enable port forwarding on your router</strong><span class="note">Log into your router (usually 192.168.1.1) → Port Forwarding → forward external port 22 to your NAS local IP on port 22. This lets you SSH from outside.</span></div></li>
+          <li class="step-item"><div class="step-num">5</div><div class="step-text"><strong>Now you can SSH from anywhere in the world</strong><span class="note">ssh admin@dududent.synology.me — connects to your NAS from any network, anywhere</span></div></li>
+        </ul>
+        <div class="terminal">
+          <div class="terminal-bar"><span class="terminal-title">SSH from outside your home network</span></div>
+          <div class="terminal-body">
+            <div><span class="t-prompt">$</span> <span class="t-cmd">ssh admin@yourname.synology.me</span></div>
+            <div><span class="t-success">admin@DiskStation:~$ ← Connected from anywhere!</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PART 5: Manage via Container Manager UI -->
+    <div class="card">
+      <div class="card-header">
+        <div class="card-header-icon">🎛️</div>
+        <div class="card-header-title">Part 5 — Manage the bot from the DSM web interface</div>
+      </div>
+      <div class="card-body">
+        <p style="font-size:14px;color:var(--muted);margin-bottom:16px">Once running, you can manage everything from the Container Manager UI — no terminal needed day-to-day:</p>
+        <ul class="steps-list">
+          <li class="step-item"><div class="step-num">▶</div><div class="step-text"><strong>Container Manager → Containers</strong><span class="note">You'll see "whatsapp-ai" listed with a green running status dot</span></div></li>
+          <li class="step-item"><div class="step-num">📋</div><div class="step-text"><strong>Click "Details" → "Log" tab</strong><span class="note">See every message the bot received and replied to — live log stream</span></div></li>
+          <li class="step-item"><div class="step-num">⏹</div><div class="step-text"><strong>Start / Stop / Restart</strong><span class="note">Use the buttons in the container list to control the bot without any terminal commands</span></div></li>
+          <li class="step-item"><div class="step-num">🔄</div><div class="step-text"><strong>Auto-restart on NAS reboot is already configured</strong><span class="note">The --restart unless-stopped flag we used means Docker will restart the bot automatically every time your NAS boots</span></div></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="alert alert-success">
+      <div class="alert-icon">✅</div>
+      <div class="alert-text"><strong>Synology setup complete!</strong> Your DS720+ is now running the WhatsApp AI bot in a Docker container. It starts automatically when your NAS boots, uses almost no resources, and costs you nothing extra per month. Continue to Step 2 to connect your WhatsApp number.</div>
+    </div>
+
+  </div><!-- end panel-nas -->
+
 </div>
 
 <!-- STEP 2 -->
@@ -884,5 +1131,22 @@ startBot();</div>
   <div style="font-size:12px;color:var(--muted);margin-top:12px">Created with Claude &middot; For personal use only &middot; Respect WhatsApp's Terms of Service</div>
 </div>
 
+<script>
+function showOption(opt){
+  ['vps','nas'].forEach(p => {
+    document.getElementById('panel-'+p).style.display = p===opt ? 'block' : 'none';
+    const btn = document.getElementById('btn-'+p);
+    if(p===opt){
+      btn.style.border='2px solid rgba(37,211,102,0.5)';
+      btn.style.background='rgba(37,211,102,0.1)';
+      btn.style.color='var(--wa)';
+    } else {
+      btn.style.border='2px solid var(--border)';
+      btn.style.background='var(--surface2)';
+      btn.style.color='var(--text)';
+    }
+  });
+}
+</script>
 </body>
 </html>
